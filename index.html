@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1B64DA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vison">
+<title>Vison · 미래 설계</title>
+<style>
+:root{--bg:#F4F6F8;--card:#fff;--ink:#191F28;--sub:#5B6573;--line:#E5E8EB;--pri:#1B64DA;--priBg:#E8F1FE;--ok:#0E7A55;--okBg:#E3F6EE;--warn:#9A6200;--warnBg:#FDF3D8;--bad:#C0392B;--badBg:#FCE9E6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 16px 96px}
+h1{font-size:22px;margin:4px 0 2px}h2{font-size:18px;margin:20px 0 8px}h3{font-size:16px;margin:0 0 4px}
+p{margin:0}.sub{color:var(--sub);font-size:14px}.big{font-size:28px;font-weight:800;line-height:1.2}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.grow{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border-radius:14px;padding:14px}.tile .big{font-size:22px}
+button,.btn{font:inherit;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+button.ghost{border-color:transparent;background:transparent;color:var(--pri)}
+button.danger{color:var(--bad)}button.sm{min-height:36px;padding:0 12px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8DB6F5;outline-offset:1px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{font:inherit;width:100%;min-height:44px;padding:8px 12px;border:1px solid #CBD1D8;border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:72px;resize:vertical}
+input[type=range]{padding:0;min-height:32px}
+.hint{font-size:13px;color:var(--sub);margin-top:4px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.check{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check input{width:24px;height:24px;min-height:0;flex:none}
+.check.done .t{text-decoration:line-through;color:var(--sub)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.coach{border-left:4px solid var(--pri)}
+.box{border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.box.ok{background:var(--okBg);color:var(--ok)}.box.warn{background:var(--warnBg);color:var(--warn)}.box.bad{background:var(--badBg);color:var(--bad)}.box.info{background:var(--priBg);color:#134A9E}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav .in{display:flex;width:100%;max-width:560px}
+nav button{flex:1;border:0;border-radius:0;min-height:60px;background:transparent;color:var(--sub);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+nav button b{font-size:20px;line-height:1}nav button.on{color:var(--pri);font-weight:700}
+dialog{border:0;border-radius:20px;padding:20px;width:min(520px,calc(100% - 24px));max-height:90vh;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.mood{display:flex;gap:8px}.mood label{margin:0;flex:1}
+.mood input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.mood span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #CBD1D8;border-radius:12px;font-size:14px;font-weight:600}
+.mood input:checked+span{background:var(--priBg);border-color:var(--pri);color:var(--pri)}
+.mood input:focus-visible+span{outline:3px solid #8DB6F5}
+.tl{border-left:3px solid var(--line);margin-left:6px;padding-left:16px}
+.tl .node{position:relative;margin-bottom:16px}.tl .node:before{content:"";position:absolute;left:-24px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--pri);border:3px solid var(--bg)}
+.bars{display:flex;gap:6px;align-items:flex-end;height:90px}.bars div{flex:1;text-align:center;font-size:12px;color:var(--sub)}
+.bars .c{height:64px;background:var(--line);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}.bars .c i{display:block;width:100%;background:var(--pri)}
+.empty{text-align:center;padding:24px 8px;color:var(--sub)}
+.seg{display:flex;gap:6px;margin:12px 0}.seg button{flex:1;min-height:40px;font-size:15px;padding:0 8px}.seg .on{background:var(--priBg);border-color:var(--pri);color:var(--pri);font-weight:700}
+.mood.wrap{flex-wrap:wrap}.mood.wrap label{flex:1 1 40%}
+details summary{cursor:pointer;min-height:28px;font-weight:600}
+.cb{display:flex;align-items:center;gap:10px;font-weight:500;margin:8px 0;font-size:15px}.cb input{width:22px;height:22px;min-height:0;flex:none}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#191F28;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+#toast.on{opacity:1}
+svg text{font-family:inherit}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg" aria-label="입력 창"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
